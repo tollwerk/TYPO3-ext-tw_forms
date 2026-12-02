@@ -7,6 +7,11 @@ Render Powermail Form
 {ttContentData} All values from content element with plugin
 
 <f:section name="main">
+    <f:comment><!-- Multistep JS as ES module, registered in Configuration/JavaScriptModules.php --></f:comment>
+    <f:if condition="{settings.main.moresteps}">
+        <f:asset.module identifier="@tollwerk/tw-forms/powermail/morestep"/>
+    </f:if>
+
     <f:alias map="{flashMessageClass:'powermail_message_error'}">
         <f:render partial="Misc/FlashMessages" arguments="{_all}" />
     </f:alias>

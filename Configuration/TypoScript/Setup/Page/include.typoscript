@@ -12,7 +12,7 @@ page.includeJSFooter.tw_forms_utility = EXT:tw_forms/Resources/Public/Javascript
 # tw_forms default javascript. Depends on tw-forms.critical.min.js
 page.includeJSFooter.tw_forms_default = EXT:tw_forms/Resources/Public/Javascript/tw-forms.default.min.js
 
-# powermail multistepform javascript. Only necessary for powermail setup.
-page.includeJSFooter.tw_forms_powermail_multistep = EXT:tw_forms/Resources/Public/Javascript/Powermail/MoreStepForm.min.js
-
+# powermail multistepform javascript is loaded as ES module directly in
+# Resources/Private/Powermail/Templates/Form/Form.html via <f:asset.module>.
+# The module name is registered in Configuration/JavaScriptModules.php.
 

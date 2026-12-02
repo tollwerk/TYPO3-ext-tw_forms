@@ -1,4 +1,4 @@
-import Utility from './Utility/Utility';
+import Utility from '@tollwerk/tw-forms/powermail/utility';
 
 /**
  * Multi-step form handler:
