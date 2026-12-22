@@ -72,7 +72,7 @@
                                 <f:if condition="{iter.isFirst}">
                                     <f:else>;</f:else>
                                 </f:if>
-                                {formvh:translateElementError(element: element, error: constraint)}
+                                {element.label}: {formvh:translateElementError(element: element, error: constraint)}
                             </f:for>
                         </a>
                     </li>
