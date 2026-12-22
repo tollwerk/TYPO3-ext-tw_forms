@@ -40,6 +40,7 @@ namespace Tollwerk\TwForms\ViewHelpers\Form\Field;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Error\Error;
 use TYPO3\CMS\Extbase\Error\Result;
+use TYPO3\CMS\Extbase\Utility\DebuggerUtility;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Form\Domain\Model\Exception\FormDefinitionConsistencyException;
 use TYPO3\CMS\Form\Domain\Model\FormElements\AbstractFormElement;
@@ -135,8 +136,6 @@ class AdditionalAttributesViewHelper extends AbstractViewHelper
             foreach ($errorCodeMap as $constraintName => $errorCodes) {
                 foreach ($errorCodes as $errorCode) {
 
-
-
                     // Try to use a custom error message first
                     $constraint = Constraint::fromError(
                         new Error('', $errorCode),
@@ -188,7 +187,7 @@ class AdditionalAttributesViewHelper extends AbstractViewHelper
 
                     // Assign only the first matching message per constraint
                     if (!empty($mappedConstraint) && !empty($message)) {
-                        $additionalAttributes['data-errormsg' . ucfirst($mappedConstraint)] = $message;
+                        $additionalAttributes['data-errormsg' . ucfirst($mappedConstraint)] =  $element->getLabel() . ': ' . $message;
                         break;
                     }
                 }
